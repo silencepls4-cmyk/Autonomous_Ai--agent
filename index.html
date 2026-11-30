@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24/7 Clinical AI Patient Concierge — Luxury Dental & Aesthetic Growth</title>
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-white: #ffffff;
+      --bg-soft: #f8fafc;
+      --primary: #0f4c81;
+      --primary-light: #e0f2fe;
+      --accent: #0284c7;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --text-dark: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-lg: 0 20px 40px -15px rgba(15, 76, 129, 0.12);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body {
+      background: linear-gradient(180deg, #eef4fa 0%, #f8fafc 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 40px;
+    }
+    /* Top Executive Bar */
+    .top-bar {
+      width: 100%;
+      max-width: 1140px;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      font-size: 13px;
+    }
+    .pill-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      letter-spacing: 0.4px;
+    }
+    .top-bar-right { color: var(--text-muted); font-size: 12.5px; }
+
+    /* Main Split Layout */
+    .grid-wrap {
+      width: 100%;
+      max-width: 1140px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .grid-wrap { grid-template-columns: 1fr; }
+    }
+
+    /* Left Executive Card */
+    .info-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .info-card h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+      letter-spacing: -0.4px;
+    }
+    .info-card h1 span { color: var(--accent); }
+    .lead-text {
+      color: var(--text-body);
+      font-size: 15px;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    /* Interactive GUI ROI Box */
+    .roi-panel {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    .roi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .roi-header h3 { font-size: 14.5px; font-weight: 700; color: var(--text-dark); }
+    .roi-header span { font-size: 11.5px; color: var(--accent); font-weight: 600; background: #e0f2fe; padding: 3px 8px; border-radius: 6px; }
+    .control-row { margin-bottom: 16px; }
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-body);
+      margin-bottom: 6px;
+    }
+    .control-top strong { color: var(--primary); font-weight: 700; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .roi-output {
+      background: var(--bg-white);
+      border: 1px solid #bae6fd;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .roi-output span { font-size: 13px; color: var(--text-body); font-weight: 500; }
+    .roi-output strong { font-size: 24px; color: var(--emerald); font-weight: 800; }
+
+    /* Trust Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .stat-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .stat-box strong { display: block; font-size: 18px; color: var(--primary); font-weight: 800; margin-bottom: 3px; }
+    .stat-box span { font-size: 11.5px; color: var(--text-muted); }
+
+    .pilot-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #78350f;
+      line-height: 1.55;
+    }
+
+    /* Right Interactive GUI Concierge */
+    .concierge-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+    }
+    .concierge-head {
+      background: linear-gradient(135deg, #0f4c81 0%, #0284c7 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .brand-group h2 { font-size: 16px; font-weight: 700; }
+    .brand-group p { font-size: 12px; color: #e0f2fe; margin-top: 2px; }
+    .status-badge {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dot { width: 7px; height: 7px; background: #34d399; border-radius: 50%; display: inline-block; }
+
+    .messages-area {
+      height: 390px;
+      overflow-y: auto;
+      padding: 20px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bubble {
+      max-width: 84%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-size: 13.8px;
+      line-height: 1.55;
+      animation: popIn 0.22s ease;
+    }
+    @keyframes popIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .bot-msg {
+      background: var(--bg-white);
+      color: var(--text-dark);
+      align-self: flex-start;
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+    .user-msg {
+      background: var(--primary);
+      color: #ffffff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+    .typing-row {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 0 20px 8px;
+      background: #f8fafc;
+      display: none;
+    }
+
+    /* GUI Quick Action Chips */
+    .gui-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--bg-white);
+      border-top: 1px solid var(--border);
+    }
+    .gui-btn {
+      background: #f1f5f9;
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .gui-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .input-bar {
+      display: flex;
+      padding: 12px 16px;
+      background: var(--bg-white);
+      border-top: 1px solid var(--border);
+      gap: 8px;
+    }
+    .input-bar input {
+      flex: 1;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--text-dark);
+      font-size: 14px;
+      outline: none;
+    }
+    .input-bar input:focus { border-color: var(--accent); background: #ffffff; }
+    .input-bar button {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 0 20px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .input-bar button:hover { background: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div><span class="pill-badge">CLINICAL DEMO</span> &nbsp;Custom 24/7 Patient Concierge configured for <strong id="topClinicName">Apex Dental & Aesthetic</strong></div>
+    <div class="top-bar-right">Ask anything: <b>Cost, Insurance, Pain, EMI, Warranty,</b> or Book a Visit →</div>
+  </div>
+
+  <div class="grid-wrap">
+    <!-- Left Column: Clean Clinical Value & ROI -->
+    <div class="info-card">
+      <div class="kicker">● Automated After-Hours Patient Conversion</div>
+      <h1>Turn Nighttime Website Visitors Into <span>Booked High-Ticket Consultations</span></h1>
+      <p class="lead-text">
+        Over 64% of cosmetic dental patients research <b>Implants, Veneers, and Invisalign</b> after 6:00 PM when your front desk is closed. Instead of losing them to a static contact form, our AI Treatment Coordinator answers clinical questions and locks appointments straight into your CRM.
+      </p>
+
+      <div class="roi-panel">
+        <div class="roi-header">
+          <h3>After-Hours Revenue Recovery Simulator</h3>
+          <span>Adjust Sliders</span>
+        </div>
+        <div class="control-row">
+          <div class="control-top">
+            <span>Missed Night & Weekend Inquiries / Mo</span>
+            <strong id="leadsDisplay">12 patients</strong>
+          </div>
+          <input type="range" id="leadsRange" min="4" max="40" value="12" oninput="calcROI()" />
+        </div>
+        <div class="control-row">
+          <div class="control-top">
+            <span>Average Procedure Value</span>
+            <strong id="valDisplay">$4,500</strong>
+          </div>
+          <input type="range" id="valRange" min="2000" max="10000" step="500" value="4500" oninput="calcROI()" />
+        </div>
+        <div class="roi-output">
+          <span>Projected Monthly Revenue Added (30% close):</span>
+          <strong id="totalRecovered">$16,200/mo</strong>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <strong>&lt; 2 Sec</strong>
+          <span>Instant Response</span>
+        </div>
+        <div class="stat-box">
+          <strong>24/7/365</strong>
+          <span>Zero Missed Leads</span>
+        </div>
+        <div class="stat-box">
+          <strong>1-Click</strong>
+          <span>Live CRM Sync</span>
+        </div>
+      </div>
+
+      <div class="pilot-banner">
+        <strong>7-Day Risk-Free Clinic Pilot:</strong> We customize this concierge with <span id="pilotClinicName">your clinic's</span> exact pricing, insurance carriers, and calendar rules. If it doesn't book qualified implant or veneer consultations this week, you pay <b>$0</b>.
+      </div>
+    </div>
+
+    <!-- Right Column: White Luxury GUI Concierge -->
+    <div class="concierge-card">
+      <div class="concierge-head">
+        <div class="brand-group">
+          <div class="brand-logo" id="clinicLogo">AD</div>
+          <div>
+            <h2 id="chatClinicTitle">Apex Dental & Aesthetic</h2>
+            <p id="chatClinicSub">Senior Patient Concierge • Instant Replies</p>
+          </div>
+        </div>
+        <span class="status-badge"><span class="dot"></span> Online 24/7</span>
+      </div>
+
+      <div class="messages-area" id="chatWindow"></div>
+      <div class="typing-row" id="typingRow">Concierge is typing...</div>
+
+      <div class="gui-chips" id="guiChips">
+        <button class="gui-btn" onclick="quickPick('Full-Arch Dental Implants')">🦷 Dental Implants</button>
+        <button class="gui-btn" onclick="quickPick('Porcelain Veneers Makeover')">✨ Porcelain Veneers</button>
+        <button class="gui-btn" onclick="quickPick('Invisalign Clear Aligners')">😁 Invisalign</button>
+        <button class="gui-btn" onclick="quickPick('What is the cost & monthly payment plan?')">💳 Cost & EMI</button>
+        <button class="gui-btn" onclick="quickPick('Do you accept dental insurance?')">🛡️ Insurance</button>
+      </div>
+
+      <div class="input-bar">
+        <input type="text" id="msgInput" placeholder="Ask any clinical question or choose a service..." onkeypress="if(event.key==='Enter') processInput()" />
+        <button onclick="processInput()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dynamic URL Personalization (?clinic=Beverly+Hills+Dental&city=Los+Angeles)
+    const params = new URLSearchParams(window.location.search);
+    const clinicName = params.get("clinic") || "Apex Dental & Aesthetic";
+    const cityName = params.get("city") || "VIP Patient Desk";
+
+    document.getElementById("topClinicName").textContent = clinicName;
+    document.getElementById("pilotClinicName").textContent = clinicName;
+    document.getElementById("chatClinicTitle").textContent = clinicName;
+    document.getElementById("chatClinicSub").textContent = `${cityName} • Senior Patient Concierge`;
+    document.getElementById("clinicLogo").textContent = clinicName.split(" ").map(w => w[0]).join("").substring(0, 2).toUpperCase() || "AI";
+
+    // ROI Calculator
+    function calcROI() {
+      const leads = parseInt(document.getElementById("leadsRange").value);
+      const val = parseInt(document.getElementById("valRange").value);
+      document.getElementById("leadsDisplay").textContent = `${leads} patients`;
+      document.getElementById("valDisplay").textContent = `$${val.toLocaleString()}`;
+      document.getElementById("totalRecovered").textContent = `$${Math.round(leads * 0.30 * val).toLocaleString()}/mo`;
+    }
+    calcROI();
+
+    // Live Google Form Backend
+    const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeSTJazHBTBEr524WuomV3vbHn4yeaQeHW9Dv1BwOJZpQ-OAQ/formResponse";
+    const FIELD_ID = "entry.1066133185";
+
+    const chatWindow = document.getElementById("chatWindow");
+    const msgInput = document.getElementById("msgInput");
+    const guiChips = document.getElementById("guiChips");
+    const typingRow = document.getElementById("typingRow");
+
+    let stage = 0; // 0: Service, 1: Name, 2: Contact, 3: Time Slot, 4: Completed
+    let record = { service: "", name: "", contact: "", slot: "" };
+
+    function renderBubble(html, type) {
+      const div = document.createElement("div");
+      div.className = `bubble ${type}`;
+      div.innerHTML = html;
+      chatWindow.appendChild(div);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function respond(html, newChipsHtml = null) {
+      typingRow.style.display = "block";
+      setTimeout(() => {
+        typingRow.style.display = "none";
+        renderBubble(html, "bot-msg");
+        if (newChipsHtml !== null) {
+          guiChips.innerHTML = newChipsHtml;
+          guiChips.style.display = newChipsHtml ? "flex" : "none";
+        }
+      }, 400);
+    }
+
+    // Welcome Greeting
+    renderBubble(
+      `Welcome to <b>${clinicName}</b>! Our clinical desk is currently closed for the evening, but I can answer any questions about treatments, pricing, or insurance—and reserve a priority consultation slot for you right now.<br><br>How may I assist you today?`,
+      "bot-msg"
+    );
+
+    function quickPick(val) {
+      msgInput.value = val;
+      processInput();
+    }
+
+    // Comprehensive Clinical & Patient Knowledge Base
+    function getExpertAnswer(raw) {
+      const q = raw.toLowerCase();
+      if (q.includes("cost") || q.includes("price") || q.includes("how much") || q.includes("emi") || q.includes("payment") || q.includes("financ") || q.includes("monthly")) {
+        return "<b>Transparent Pricing & 0% APR Financing:</b><br>• Full-Arch Dental Implants start at $6,500 (or <b>$189/mo</b>)<br>• Porcelain Veneers start at $4,800 (or <b>$145/mo</b>)<br>• Invisalign packages start at $3,900 (or <b>$119/mo</b>)<br>We offer instant approval through CareCredit & Cherry with zero down payment options.";
+      }
+      if (q.includes("insurance") || q.includes("ppo") || q.includes("delta") || q.includes("cigna") || q.includes("aetna") || q.includes("cover")) {
+        return "<b>Insurance Coverage:</b> Yes, we work with all major PPO dental insurance providers (Delta Dental, Cigna, Aetna, MetLife, Guardian) and handle all claim paperwork to maximize your annual benefits.";
+      }
+      if (q.includes("pain") || q.includes("hurt") || q.includes("sedation") || q.includes("scared") || q.includes("anesthesia") || q.includes("fear")) {
+        return "<b>Pain-Free Sedation Dentistry:</b> Our clinic specializes in gentle IV sleep sedation and computer-guided micro-dentistry. Over 95% of our patients report a completely relaxed, pain-free experience.";
+      }
+      if (q.includes("time") || q.includes("long") || q.includes("recovery") || q.includes("visit") || q.includes("days")) {
+        return "<b>Fast Turnaround & Recovery:</b> Veneers and smile makeovers take just 2 visits over 10–14 days. For dental implants, we provide <b>same-day provisional teeth</b> so you leave with a confident smile immediately.";
+      }
+      if (q.includes("warranty") || q.includes("guarantee") || q.includes("last") || q.includes("doctor") || q.includes("experience")) {
+        return "<b>Clinical Guarantee:</b> All titanium implants carry a lifetime structural warranty, and porcelain restorations include a 10-year aesthetic guarantee performed by board-certified cosmetic specialists.";
+      }
+      if (q.includes("hour") || q.includes("open") || q.includes("location") || q.includes("address") || q.includes("where") || q.includes("weekend")) {
+        return "<b>Clinic Hours & Priority Visits:</b> Our doctors see patients Monday–Friday (8:00 AM – 6:00 PM) plus reserved Saturday VIP morning slots for implant and veneer consultations.";
+      }
+      return null;
+    }
+
+    async function sendToSheet(data) {
+      const summary = `CLINIC: ${clinicName} | SERVICE: ${data.service} | PATIENT: ${data.name} | CONTACT: ${data.contact} | SLOT: ${data.slot} | STATUS: Confirmed VIP`;
+      const formData = new URLSearchParams();
+      formData.append(FIELD_ID, summary);
+      try {
+        await fetch(FORM_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: formData.toString()
+        });
+      } catch (err) {
+        console.error("Sync error:", err);
+      }
+    }
+
+    async function processInput() {
+      const text = msgInput.value.trim();
+      if (!text) return;
+
+      renderBubble(text, "user-msg");
+      msgInput.value = "";
+
+      const answer = getExpertAnswer(text);
+      if (answer && stage < 4) {
+        let nextPrompt = "";
+        if (stage === 0) nextPrompt = "<br><br>Would you like to reserve a complimentary 3D scan & consultation? Select a treatment below or type your preference:";
+        if (stage === 1) nextPrompt = "<br><br>To check priority doctor availability, what is your <b>Full Name</b>?";
+        if (stage === 2) nextPrompt = `<br><br>What is the best <b>Mobile Number or Email</b> for ${record.name}?`;
+        if (stage === 3) nextPrompt = "<br><br>Which <b>VIP Consultation Slot</b> works best for you?";
+        respond(answer + nextPrompt);
+        return;
+      }
+
+      if (stage === 0) {
+        record.serv        record.service = text;
+        stage = 1;
+        respond(
+          `Wonderful choice. Our specialists include a complimentary 3D digital smile preview with your <b>${record.service}</b> consultation.<br><br>May I have your <b>Full Name</b> to reserve your slot?`,
+          ""
+        );
+      } else if (stage === 1) {
+        record.name = text;
+        stage = 2;
+        respond(
+          `Thank you, <b>${record.name}</b>! What is the best <b>Phone Number or Email</b> to send your VIP appointment pass?`,
+          ""
+        );
+      } else if (stage === 2) {
+        record.contact = text;
+        stage = 3;
+        const slotsHtml = `
+          <button class="gui-btn" onclick="quickPick('Tomorrow at 10:30 AM')">🗓️ Tomorrow 10:30 AM</button>
+          <button class="gui-btn" onclick="quickPick('Tomorrow at 2:30 PM')">🗓️ Tomorrow 2:30 PM</button>
+          <button class="gui-btn" onclick="quickPick('Saturday VIP 11:00 AM')">🗓️ Saturday 11:00 AM</button>
+        `;
+        respond(
+          `I have 3 priority consultation openings on our specialist calendar. Which time suits you best?`,
+          slotsHtml
+        );
+      } else if (stage === 3) {
+        record.slot = text;
+        stage = 4;
+        guiChips.style.display = "none";
+        renderBubble("Locking in your VIP slot & syncing with the clinical calendar...", "bot-msg");
+        await sendToSheet(record);
+        respond(
+          `✅ <b>Appointment Confirmed!</b><br><br>` +
+          `• <b>Clinic:</b> ${clinicName}<br>` +
+          `• <b>Patient:</b> ${record.name}<br>` +
+          `• <b>Treatment:</b> ${record.service}<br>` +
+          `• <b>Reserved Time:</b> ${record.slot}<br><br>` +
+          `Our Treatment Coordinator will send a confirmation text to <b>${record.contact}</b> first thing in the morning. Feel free to ask any other questions anytime!`
+        );
+      } else {
+        if (answer) {
+          respond(answer);
+        } else {
+          respond("Your VIP consultation is confirmed! If you have any specific clinical notes for the doctor, type them here and I'll attach them to your chart.");
+        }
+      }
+    }
+  </script>
+</body>
+</html>
